@@ -1,0 +1,76 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "packages/hatena-blog-enhancer/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build hatena-blog-enhancer
+        run: npm run build --workspace=@thorikiri/hatena-blog-enhancer
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp packages/hatena-blog-enhancer/dist/hatena-blog-enhancer.js _site/
+          cp packages/hatena-blog-enhancer/dist/hatena-blog-enhancer.js.map _site/
+          cat <<'EOF' > _site/index.html
+          <!doctype html>
+          <html lang="ja">
+            <head>
+              <meta charset="utf-8" />
+              <title>@thorikiri/hatena-blog-enhancer CDN</title>
+            </head>
+            <body>
+              <h1>@thorikiri/hatena-blog-enhancer</h1>
+              <p>Script URL: <code>./hatena-blog-enhancer.js</code></p>
+            </body>
+          </html>
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
