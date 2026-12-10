@@ -4,10 +4,11 @@
 
 ## パッケージ構成
 
-| パッケージ名                                                             | ディレクトリ                 | 概要                                            |
-| ------------------------------------------------------------------------ | ---------------------------- | ----------------------------------------------- |
-| [`@thorikiri/hatena-api-client`](./packages/hatena-api-client/README.md) | `packages/hatena-api-client` | はてなブログ・はてなサービス向けAPIクライアント |
-| [`@thorikiri/hatena-syntax`](./packages/hatena-syntax/README.md)         | `packages/hatena-syntax`     | はてな記法パーサーおよびコンバーター            |
+| パッケージ名                                                                   | ディレクトリ                    | 概要                                            |
+| ------------------------------------------------------------------------------ | ------------------------------- | ----------------------------------------------- |
+| [`@thorikiri/hatena-api-client`](./packages/hatena-api-client/README.md)       | `packages/hatena-api-client`    | はてなブログ・はてなサービス向けAPIクライアント |
+| [`@thorikiri/hatena-syntax`](./packages/hatena-syntax/README.md)               | `packages/hatena-syntax`        | はてな記法パーサーおよびコンバーター            |
+| [`@thorikiri/hatena-blog-enhancer`](./packages/hatena-blog-enhancer/README.md) | `packages/hatena-blog-enhancer` | はてなブログ DOM 拡張ライブラリ（ブラウザ向け） |
 
 ## ディレクトリ構成
 

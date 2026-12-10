@@ -1,0 +1,54 @@
+{
+  "name": "@thorikiri/hatena-blog-enhancer",
+  "version": "0.1.0",
+  "description": "はてなブログの出力 DOM を拡張・変換するブラウザ向けライブラリ",
+  "license": "MIT",
+  "author": "@thorikiri",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thorikiri/hatena-tools.git",
+    "directory": "packages/hatena-blog-enhancer"
+  },
+  "homepage": "https://github.com/thorikiri/hatena-tools/tree/main/packages/hatena-blog-enhancer#readme",
+  "bugs": {
+    "url": "https://github.com/thorikiri/hatena-tools/issues"
+  },
+  "keywords": [
+    "hatena",
+    "hatena-blog",
+    "enhancer",
+    "dom",
+    "category",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
