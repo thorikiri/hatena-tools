@@ -7,6 +7,7 @@ import {
 
 interface MockNode {
   tagName: string;
+  id?: string;
   className: string;
   textContent: string | null;
   attrs: Map<string, string>;
@@ -136,6 +137,7 @@ function createMockDocument(
   rootChildren: MockNode[],
   readyState: 'loading' | 'complete' = 'complete',
 ) {
+  const head = createMockElement('head');
   const root = createMockElement('div');
   for (const child of rootChildren) {
     root.appendChild(child);
@@ -144,6 +146,10 @@ function createMockDocument(
 
   return {
     readyState,
+    head,
+    getElementById(id: string) {
+      return head.children.find((el) => el.id === id) ?? null;
+    },
     createElement(tag: string) {
       return createMockElement(tag);
     },
@@ -204,6 +210,14 @@ describe('hierarchicalCategories', () => {
 
     const doc = createMockDocument([entryHeader]);
     init({ hierarchicalCategories: true }, doc as unknown as Document);
+    // 2回呼んでも <style> は重複注入されないこと
+    init({ hierarchicalCategories: true }, doc as unknown as Document);
+
+    expect(doc.head.children).toHaveLength(1);
+    expect(doc.head.children[0]?.id).toBe('hatena-blog-enhancer-styles');
+    expect(doc.head.children[0]?.textContent).toContain(
+      'span.hatena-enhancer-category-group { display: block; }',
+    );
 
     expect(categories.children).toHaveLength(2);
     const group = categories.children[0];

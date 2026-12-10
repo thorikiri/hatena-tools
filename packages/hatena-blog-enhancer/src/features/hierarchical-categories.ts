@@ -28,6 +28,21 @@ export const DEFAULT_ENTRY_CATEGORY_CONTAINERS = [
 ];
 
 export const DEFAULT_SIDEBAR_SELECTOR = '.hatena-module-category';
+export const STYLE_ELEMENT_ID = 'hatena-blog-enhancer-styles';
+
+function ensureCategoryStyles(doc: Document): void {
+  if (!doc.head) return;
+  if (
+    typeof doc.getElementById === 'function' &&
+    doc.getElementById(STYLE_ELEMENT_ID)
+  ) {
+    return;
+  }
+  const style = doc.createElement('style');
+  style.id = STYLE_ELEMENT_ID;
+  style.textContent = 'span.hatena-enhancer-category-group { display: block; }';
+  doc.head.appendChild(style);
+}
 
 export function resolveHierarchicalCategoriesOptions(
   option?: boolean | HierarchicalCategoriesOptions,
@@ -260,6 +275,7 @@ export function applyHierarchicalCategories(
 ): void {
   const resolved = resolveHierarchicalCategoriesOptions(option);
   if (!resolved) return;
+  ensureCategoryStyles(doc);
   transformEntryCategories(doc, resolved);
   transformSidebarCategories(doc, resolved);
 }
