@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hatena-tools ドキュメント</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <p class="brand">hatena-tools</p>
+        <p class="brand-sub">はてなサービス向けツール群</p>
+
+        <div class="nav-group-title">概要</div>
+        <ul class="nav-list">
+          <li><a href="#overview">パッケージ一覧</a></li>
+          <li><a href="#agent-skills">AI エージェント向け SKILL</a></li>
+        </ul>
+
+        <div class="nav-group-title">パッケージ</div>
+        <ul class="nav-list">
+          <li><a href="#hatena-api-client">@thorikiri/hatena-api-client</a></li>
+          <li><a href="#hatena-syntax">@thorikiri/hatena-syntax</a></li>
+          <li><a href="#hatena-blog-enhancer">@thorikiri/hatena-blog-enhancer</a></li>
+        </ul>
+
+        <div class="nav-group-title">リンク</div>
+        <ul class="nav-list">
+          <li><a href="https://github.com/thorikiri/hatena-tools" target="_blank" rel="noopener">GitHub リポジトリ</a></li>
+          <li><a href="https://github.com/thorikiri/hatena-tools/releases" target="_blank" rel="noopener">Releases (.tgz)</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <section id="overview">
+          <h1>hatena-tools ドキュメント</h1>
+          <p>
+            はてなブログおよび各種はてなサービス向けの TypeScript ライブラリ群（ゼロ依存・Universal Runtime / ブラウザ向け拡張）を提供するモノレポです。
+          </p>
+
+          <div class="cards">
+            <div class="card">
+              <h3>@thorikiri/hatena-api-client</h3>
+              <p>OAuth 1.0a / WSSE 両対応の統合 API クライアント（Blog / Bookmark / Fotolife / Star / User）。</p>
+              <span class="badge">v0.1.0</span>
+            </div>
+            <div class="card">
+              <h3>@thorikiri/hatena-syntax</h3>
+              <p>はてな記法 ⇄ HTML ⇄ Markdown 双方向変換・単体変換・型付き AST パーサー。</p>
+              <span class="badge">v0.1.0</span>
+            </div>
+            <div class="card">
+              <h3>@thorikiri/hatena-blog-enhancer</h3>
+              <p>はてなブログの DOM をブラウザ上で拡張・変換するスクリプト（GitHub Pages 配信）。</p>
+              <span class="badge">Browser IIFE</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="hatena-api-client">
+          <h2>@thorikiri/hatena-api-client</h2>
+          <p>Web 標準 <code>fetch</code> と <code>crypto.subtle</code> のみで動作するゼロ依存クライアントです。</p>
+
+          <h3>インストール</h3>
+          <pre><code>npm install https://github.com/thorikiri/hatena-tools/releases/download/hatena-api-client-v0.1.0/thorikiri-hatena-api-client-0.1.0.tgz</code></pre>
+
+          <h3>基本の使い方</h3>
+          <pre><code>import {
+  HatenaClient,
+  HatenaApiError,
+  isClientValidationError,
+} from '@thorikiri/hatena-api-client';
+
+// OAuth 1.0a / WSSE 認証で初期化（公開 API のみの場合は auth 省略可能）
+const hatena = new HatenaClient({
+  auth: {
+    type: 'wsse',
+    hatenaId: 'your-hatena-id',
+    apiKey: process.env.HATENA_API_KEY!,
+  },
+  blogId: 'example.hatenablog.com',
+  retry: { maxRetries: 3 },
+});
+
+const { entries } = await hatena.blog.getEntries();
+const created = await hatena.blog.createEntry({
+  title: 'タイトル',
+  content: '# 本文',
+  format: 'markdown',
+  draft: true,
+});</code></pre>
+
+          <h3>エラーハンドリング &amp; テスト用モック</h3>
+          <pre><code>import { createMockHatenaClient, type HatenaClientLike } from '@thorikiri/hatena-api-client';
+
+try {
+  await hatena.fotolife.deletePhoto('invalid');
+} catch (error) {
+  if (isClientValidationError(error)) {
+    // 通信前バリデーションエラー ('VALIDATION_ERROR' | 'INVALID_URL')
+  }
+}
+
+const mockClient: HatenaClientLike = createMockHatenaClient({
+  blog: { getEntry: async () => ({ entryId: '1', title: 'Mock' }) as never },
+});</code></pre>
+        </section>
+
+        <section id="hatena-syntax">
+          <h2>@thorikiri/hatena-syntax</h2>
+          <p>外部パーサーに依存せず、はてな記法・HTML・Markdown を相互変換できるライブラリです。</p>
+
+          <h3>インストール</h3>
+          <pre><code>npm install https://github.com/thorikiri/hatena-tools/releases/download/hatena-syntax-v0.1.0/thorikiri-hatena-syntax-0.1.0.tgz</code></pre>
+
+          <h3>全体変換 API（6種）</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>変換方向</th>
+                <th>関数名</th>
+                <th>備考</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>はてな記法 → HTML</td><td><code>hatenaToHtml</code></td><td>目次・脚注・XSS 対策・カスタムフック対応</td></tr>
+              <tr><td>HTML → はてな記法</td><td><code>htmlToHatena</code></td><td>Tiptap 等のリッチエディタ出力にも対応</td></tr>
+              <tr><td>はてな記法 → Markdown</td><td><code>hatenaToMarkdown</code></td><td>GFM テーブル・ネストリスト・脚注対応</td></tr>
+              <tr><td>Markdown → はてな記法</td><td><code>markdownToHatena</code></td><td>フォトライフ CDN URL 逆変換対応</td></tr>
+              <tr><td>Markdown → HTML</td><td><code>markdownToHtml</code></td><td>混在するはてな独自記法も展開</td></tr>
+              <tr><td>HTML → Markdown</td><td><code>htmlToMarkdown</code></td><td>目次カード・ブログカード復元対応</td></tr>
+            </tbody>
+          </table>
+
+          <pre><code>import { hatenaToHtml, hatenaToMarkdown, parseHatena } from '@thorikiri/hatena-syntax';
+
+const html = hatenaToHtml('* 見出し\n本文((脚注))と [f:id:taro:20261121120000p:plain]', {
+  headingOptions: { levelOffset: 2 }, // * を h3 基準へシフト
+});
+const md = hatenaToMarkdown('|*A|*B|\n|1|2|');
+const ast = parseHatena('* 見出し\n本文');</code></pre>
+        </section>
+
+        <section id="hatena-blog-enhancer">
+          <h2>@thorikiri/hatena-blog-enhancer</h2>
+          <p>
+            はてなブログの「デザイン」→「カスタマイズ」→「フッタ」（または「詳細設定」の <code>&lt;head&gt;</code>）に貼り付けて使えるブラウザ拡張スクリプトです。
+          </p>
+
+          <h3>導入コード（GitHub Pages 配信）</h3>
+          <p>スクリプト本体は <a href="./hatena-blog-enhancer.js"><code>./hatena-blog-enhancer.js</code></a> から配信されています。</p>
+          <pre><code>&lt;script src="https://thorikiri.github.io/hatena-tools/hatena-blog-enhancer.js" defer&gt;&lt;/script&gt;
+&lt;script&gt;
+  document.addEventListener('DOMContentLoaded', () =&gt; {
+    HatenaBlogEnhancer.init({
+      hierarchicalCategories: {
+        delimiter: '-',
+        separator: ' &gt; ',
+        dedupeParent: true,
+        sidebarMode: 'nest', // 'nest' | 'hide' | 'none'
+      },
+    });
+  });
+&lt;/script&gt;</code></pre>
+
+          <div class="note">
+            <strong>機能概要:</strong> <code>parent</code> / <code>parent-child</code> 形式で命名したカテゴリーを記事ヘッダー・アーカイブ・サイドバー上で <code>parent &gt; child</code> の階層表示へ自動変換します。
+          </div>
+        </section>
+
+        <section id="agent-skills">
+          <h2>AI エージェント向け SKILL</h2>
+          <p>
+            本リポジトリは <a href="https://agentskills.io/" target="_blank" rel="noopener">Agent Skills 仕様</a> に準拠した <code>SKILL.md</code> を同梱しています。
+          </p>
+          <pre><code># すべてのスキルを導入
+npx skills add thorikiri/hatena-tools
+
+# 個別指定
+npx skills add thorikiri/hatena-tools --skill hatena-syntax
+npx skills add thorikiri/hatena-tools --skill hatena-api-client</code></pre>
+        </section>
+
+        <footer>
+          <p>Copyright &copy; 2026 @thorikiri &middot; MIT License</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "packages/hatena-blog-enhancer/**"
+      - "docs/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -40,21 +41,9 @@ jobs:
       - name: Prepare Pages artifact
         run: |
           mkdir -p _site
+          cp -r docs/* _site/
           cp packages/hatena-blog-enhancer/dist/hatena-blog-enhancer.js _site/
           cp packages/hatena-blog-enhancer/dist/hatena-blog-enhancer.js.map _site/
-          cat <<'EOF' > _site/index.html
-          <!doctype html>
-          <html lang="ja">
-            <head>
-              <meta charset="utf-8" />
-              <title>@thorikiri/hatena-blog-enhancer CDN</title>
-            </head>
-            <body>
-              <h1>@thorikiri/hatena-blog-enhancer</h1>
-              <p>Script URL: <code>./hatena-blog-enhancer.js</code></p>
-            </body>
-          </html>
-          EOF
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
