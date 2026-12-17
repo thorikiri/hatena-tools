@@ -12,13 +12,11 @@ Web 標準 `fetch` API と Web Crypto API のみで実装された、ゼロ依�
 
 ## インストール
 
-> **Note**: 現在 npm レジストリへの公開準備中です（`npm publish` 完了後に以下のコマンドでインストール可能になります）。
-
 ```bash
 npm install @horihavalabo/hatena-api-client
 ```
 
-### 公開前のインストール方法（GitHub Releases / ローカル）
+### GitHub Releases / ローカルから導入する場合
 
 GitHub Releases に配布されている tarball（`.tgz`）からインストールできます（`<version>` はリリースバージョンに置き換えてください）。
 
