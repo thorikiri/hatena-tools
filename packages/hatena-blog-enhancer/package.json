@@ -1,6 +1,7 @@
 {
   "name": "@horihavalabo/hatena-blog-enhancer",
   "version": "0.1.0",
+  "private": true,
   "description": "はてなブログの出力 DOM を拡張・変換するブラウザ向けライブラリ",
   "license": "MIT",
   "author": "@thorikiri",
@@ -47,8 +48,5 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }
