@@ -1,4 +1,4 @@
-# @thorikiri/hatena-blog-enhancer
+# @horihavalabo/hatena-blog-enhancer
 
 はてなブログのブラウザ上での出力 DOM を拡張・変換するゼロ依存のクライアントサイドライブラリです（グローバル名: `HatenaBlogEnhancer`）。
 

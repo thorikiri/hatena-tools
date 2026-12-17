@@ -1,4 +1,4 @@
-# @thorikiri/hatena-api-client
+# @horihavalabo/hatena-api-client
 
 Web 標準 `fetch` API と Web Crypto API のみで実装された、ゼロ依存・TypeScript 完全型定義のモダンなはてなサービス統合 API クライアントです。
 
@@ -15,7 +15,7 @@ Web 標準 `fetch` API と Web Crypto API のみで実装された、ゼロ依�
 > **Note**: 現在 npm レジストリへの公開準備中です（`npm publish` 完了後に以下のコマンドでインストール可能になります）。
 
 ```bash
-npm install @thorikiri/hatena-api-client
+npm install @horihavalabo/hatena-api-client
 ```
 
 ### 公開前のインストール方法（GitHub Releases / ローカル）
@@ -41,7 +41,7 @@ npm install ../hatena-tools/packages/hatena-api-client
 ### クライアントの初期化
 
 ```ts
-import { HatenaClient } from '@thorikiri/hatena-api-client';
+import { HatenaClient } from '@horihavalabo/hatena-api-client';
 
 // OAuth 1.0a 認証
 const hatena = new HatenaClient({
@@ -86,7 +86,7 @@ const myRss = await publicHatena.bookmark.getMyFeed({ page: 1 });
 ### OAuth 1.0a 認可フロー（3-legged）
 
 ```ts
-import { HatenaOAuth1 } from '@thorikiri/hatena-api-client';
+import { HatenaOAuth1 } from '@horihavalabo/hatena-api-client';
 
 const oauth = new HatenaOAuth1({
   consumerKey: process.env.HATENA_CONSUMER_KEY!,
@@ -114,7 +114,7 @@ const credentials = await oauth.getAccessToken({
 ### 1. ユーザー (`hatena.user`)
 
 ```ts
-import { getHatenaProfileImageUrl } from '@thorikiri/hatena-api-client';
+import { getHatenaProfileImageUrl } from '@horihavalabo/hatena-api-client';
 
 // 認証済みユーザー情報取得 (GET https://n.hatena.com/applications/my.json)
 const me = await hatena.user.getMe();
@@ -176,7 +176,7 @@ const serviceDoc = await hatena.blog.getServiceDocument();
 import {
   fetchHatenaBlogOEmbed,
   fetchHatenaBlogPublicFeed,
-} from '@thorikiri/hatena-api-client';
+} from '@horihavalabo/hatena-api-client';
 
 // oEmbed（ブログカードHTML・アイキャッチ・概要取得）
 const oembed = await fetchHatenaBlogOEmbed(
@@ -225,7 +225,7 @@ import {
   fetchHatenaBookmarkCount,
   fetchHatenaBookmarkCounts,
   fetchHatenaBookmarkEntryInfo,
-} from '@thorikiri/hatena-api-client';
+} from '@horihavalabo/hatena-api-client';
 
 // 件数取得（単一 / 複数最大50件）
 const count = await fetchHatenaBookmarkCount('https://hatena.blog/');
@@ -281,7 +281,7 @@ import {
   fetchHatenaStarCountImage,
   fetchHatenaStarEntries,
   getHatenaStarCountImageUrl,
-} from '@thorikiri/hatena-api-client';
+} from '@horihavalabo/hatena-api-client';
 
 // ブログ全体のスター数・色別内訳
 const blogCount = await fetchHatenaStarBlogCount(
@@ -314,7 +314,7 @@ const starImg = await fetchHatenaStarCountImage({
 import {
   HatenaApiError,
   isClientValidationError,
-} from '@thorikiri/hatena-api-client';
+} from '@horihavalabo/hatena-api-client';
 
 try {
   await hatena.user.getMe();
@@ -337,7 +337,7 @@ try {
 import {
   createMockHatenaClient,
   type HatenaClientLike,
-} from '@thorikiri/hatena-api-client';
+} from '@horihavalabo/hatena-api-client';
 
 const mockClient: HatenaClientLike = createMockHatenaClient({
   blog: {

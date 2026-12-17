@@ -1,18 +1,18 @@
 ---
 
 name: hatena-syntax
-description: Use when parsing or converting Hatena Notation (はてな記法), HTML, or Markdown with @thorikiri/hatena-syntax, including hatenaToHtml, htmlToHatena, hatenaToMarkdown, markdownToHatena, markdownToHtml, htmlToMarkdown, unit converters, and parseHatena AST.
+description: Use when parsing or converting Hatena Notation (はてな記法), HTML, or Markdown with @horihavalabo/hatena-syntax, including hatenaToHtml, htmlToHatena, hatenaToMarkdown, markdownToHatena, markdownToHtml, htmlToMarkdown, unit converters, and parseHatena AST.
 ---
 
-# `@thorikiri/hatena-syntax` 利用ガイド
+# `@horihavalabo/hatena-syntax` 利用ガイド
 
-`@thorikiri/hatena-syntax` は、外部パーサー（`marked` / `jsdom` 等）に依存しないゼロ依存の **はてな記法パーサーおよび はてな記法 ⇄ HTML ⇄ Markdown 双方向コンバーター** です。
+`@horihavalabo/hatena-syntax` は、外部パーサー（`marked` / `jsdom` 等）に依存しないゼロ依存の **はてな記法パーサーおよび はてな記法 ⇄ HTML ⇄ Markdown 双方向コンバーター** です。
 
 ## インストール
 
 ```bash
 # npm レジストリ公開後
-npm install @thorikiri/hatena-syntax
+npm install @horihavalabo/hatena-syntax
 
 # GitHub Releases の tarball から導入する場合
 npm install https://github.com/thorikiri/hatena-tools/releases/download/hatena-syntax-v0.1.0/thorikiri-hatena-syntax-0.1.0.tgz
@@ -68,7 +68,10 @@ npm install https://github.com/thorikiri/hatena-tools/releases/download/hatena-s
 ## 3. 型付き AST パース (`parseHatena`)
 
 ```ts
-import { parseHatena, parseHatenaPhotoSyntax } from '@thorikiri/hatena-syntax';
+import {
+  parseHatena,
+  parseHatenaPhotoSyntax,
+} from '@horihavalabo/hatena-syntax';
 
 const doc = parseHatena(`* 見出し
 本文((脚注))と [f:id:taro:20261121120000p:plain:title=題名:alt=説明]`);

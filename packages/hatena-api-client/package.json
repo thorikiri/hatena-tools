@@ -1,5 +1,5 @@
 {
-  "name": "@thorikiri/hatena-api-client",
+  "name": "@horihavalabo/hatena-api-client",
   "version": "0.1.0",
   "description": "はてなブログ・はてなサービス向けAPIクライアント",
   "license": "MIT",

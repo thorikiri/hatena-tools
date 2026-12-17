@@ -37,10 +37,10 @@ jobs:
         run: |
           case "$RELEASE_TAG" in
             hatena-api-client-v*)
-              echo "workspace=@thorikiri/hatena-api-client" >> "$GITHUB_OUTPUT"
+              echo "workspace=@horihavalabo/hatena-api-client" >> "$GITHUB_OUTPUT"
               ;;
             hatena-syntax-v*)
-              echo "workspace=@thorikiri/hatena-syntax" >> "$GITHUB_OUTPUT"
+              echo "workspace=@horihavalabo/hatena-syntax" >> "$GITHUB_OUTPUT"
               ;;
             *)
               echo "Unsupported release tag: $RELEASE_TAG" >&2

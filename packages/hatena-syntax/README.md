@@ -1,4 +1,4 @@
-# @thorikiri/hatena-syntax
+# @horihavalabo/hatena-syntax
 
 ゼロ依存・TypeScript 完全型定義の、はてな記法パーサーおよび **はてな記法 ⇄ HTML ⇄ Markdown** 双方向コンバーターです。
 
@@ -19,7 +19,7 @@
 > **Note**: 現在 npm レジストリへの公開準備中です（`npm publish` 完了後に以下のコマンドでインストール可能になります）。
 
 ```bash
-npm install @thorikiri/hatena-syntax
+npm install @horihavalabo/hatena-syntax
 ```
 
 ### 公開前のインストール方法（GitHub Releases / ローカル）
@@ -49,7 +49,7 @@ npm install ../hatena-tools/packages/hatena-syntax
 #### はてな記法 ⇄ HTML
 
 ```ts
-import { hatenaToHtml, htmlToHatena } from '@thorikiri/hatena-syntax';
+import { hatenaToHtml, htmlToHatena } from '@horihavalabo/hatena-syntax';
 
 const html = hatenaToHtml(`[:contents]
 
@@ -67,7 +67,10 @@ const hatena = htmlToHatena(html);
 #### はてな記法 ⇄ Markdown
 
 ```ts
-import { hatenaToMarkdown, markdownToHatena } from '@thorikiri/hatena-syntax';
+import {
+  hatenaToMarkdown,
+  markdownToHatena,
+} from '@horihavalabo/hatena-syntax';
 
 const md = hatenaToMarkdown(`* 大見出し
 |*列A|*列B|
@@ -81,7 +84,7 @@ const hatena = markdownToHatena(md);
 #### Markdown ⇄ HTML（はてな独自記法混在対応）
 
 ```ts
-import { markdownToHtml, htmlToMarkdown } from '@thorikiri/hatena-syntax';
+import { markdownToHtml, htmlToMarkdown } from '@horihavalabo/hatena-syntax';
 
 // Markdown 中の [:contents] や [f:id:...], [URL:embed], ((脚注)) も HTML 展開
 const html = markdownToHtml(`[:contents]
@@ -122,7 +125,7 @@ import {
   superPreToMarkdown,
   markdownCodeToSuperPre,
   unescapeHatenaSyntax,
-} from '@thorikiri/hatena-syntax';
+} from '@horihavalabo/hatena-syntax';
 
 // フォトライフ記法 ↔ HTML / Markdown / CDN URL
 hatenaPhotoToHtml('[f:id:taro:20261121120000p:plain:alt=説明]', {
@@ -152,7 +155,10 @@ unescapeHatenaSyntax('\\[f:id:taro:20261121120000p:plain\\]');
 ### 3. 型付き AST パース (`parseHatena`)
 
 ```ts
-import { parseHatena, parseHatenaPhotoSyntax } from '@thorikiri/hatena-syntax';
+import {
+  parseHatena,
+  parseHatenaPhotoSyntax,
+} from '@horihavalabo/hatena-syntax';
 
 const doc = parseHatena(`* 見出し
 本文((脚注))と [f:id:taro:20261121120000p:plain] です。`);

@@ -1,18 +1,18 @@
 ---
 
 name: hatena-api-client
-description: Use when installing, configuring, or writing TypeScript/JavaScript code with @thorikiri/hatena-api-client for Hatena Blog (AtomPub), Hatena Bookmark, Hatena Fotolife, Hatena Star, OAuth 1.0a, or WSSE authentication.
+description: Use when installing, configuring, or writing TypeScript/JavaScript code with @horihavalabo/hatena-api-client for Hatena Blog (AtomPub), Hatena Bookmark, Hatena Fotolife, Hatena Star, OAuth 1.0a, or WSSE authentication.
 ---
 
-# `@thorikiri/hatena-api-client` 利用ガイド
+# `@horihavalabo/hatena-api-client` 利用ガイド
 
-`@thorikiri/hatena-api-client` は、Web 標準 `fetch` API と Web Crypto API のみで実装されたゼロ依存・Universal Runtime（Node.js 22+ / Edge / Cloudflare Workers / Deno / Bun）対応のはてなサービス統合 API クライアントです。
+`@horihavalabo/hatena-api-client` は、Web 標準 `fetch` API と Web Crypto API のみで実装されたゼロ依存・Universal Runtime（Node.js 22+ / Edge / Cloudflare Workers / Deno / Bun）対応のはてなサービス統合 API クライアントです。
 
 ## インストール
 
 ```bash
 # npm レジストリ公開後
-npm install @thorikiri/hatena-api-client
+npm install @horihavalabo/hatena-api-client
 
 # GitHub Releases の tarball から導入する場合
 npm install https://github.com/thorikiri/hatena-tools/releases/download/hatena-api-client-v0.1.0/thorikiri-hatena-api-client-0.1.0.tgz
@@ -23,7 +23,7 @@ npm install https://github.com/thorikiri/hatena-tools/releases/download/hatena-a
 ### OAuth 1.0a 認証（Web アプリ・複数ユーザー向け）
 
 ```ts
-import { HatenaClient } from '@thorikiri/hatena-api-client';
+import { HatenaClient } from '@horihavalabo/hatena-api-client';
 
 const hatena = new HatenaClient({
   auth: {
@@ -69,7 +69,7 @@ const hot = await publicClient.bookmark.getHotEntries({ category: 'it' });
 ### 3-legged OAuth 1.0a 認可フロー (`HatenaOAuth1`)
 
 ```ts
-import { HatenaOAuth1 } from '@thorikiri/hatena-api-client';
+import { HatenaOAuth1 } from '@horihavalabo/hatena-api-client';
 
 const oauth = new HatenaOAuth1({
   consumerKey: process.env.HATENA_CONSUMER_KEY!,
@@ -151,7 +151,7 @@ const credentials = await oauth.getAccessToken({
 import {
   HatenaApiError,
   isClientValidationError,
-} from '@thorikiri/hatena-api-client';
+} from '@horihavalabo/hatena-api-client';
 
 try {
   await hatena.user.getMe();
