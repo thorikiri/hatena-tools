@@ -20,9 +20,9 @@
 
         <div class="nav-group-title">パッケージ</div>
         <ul class="nav-list">
-          <li><a href="#hatena-api-client">@thorikiri/hatena-api-client</a></li>
-          <li><a href="#hatena-syntax">@thorikiri/hatena-syntax</a></li>
-          <li><a href="#hatena-blog-enhancer">@thorikiri/hatena-blog-enhancer</a></li>
+          <li><a href="#hatena-api-client">@horihavalabo/hatena-api-client</a></li>
+          <li><a href="#hatena-syntax">@horihavalabo/hatena-syntax</a></li>
+          <li><a href="#hatena-blog-enhancer">@horihavalabo/hatena-blog-enhancer</a></li>
         </ul>
 
         <div class="nav-group-title">リンク</div>
@@ -41,17 +41,17 @@
 
           <div class="cards">
             <div class="card">
-              <h3>@thorikiri/hatena-api-client</h3>
+              <h3>@horihavalabo/hatena-api-client</h3>
               <p>OAuth 1.0a / WSSE 両対応の統合 API クライアント（Blog / Bookmark / Fotolife / Star / User）。</p>
               <span class="badge">v0.1.0</span>
             </div>
             <div class="card">
-              <h3>@thorikiri/hatena-syntax</h3>
+              <h3>@horihavalabo/hatena-syntax</h3>
               <p>はてな記法 ⇄ HTML ⇄ Markdown 双方向変換・単体変換・型付き AST パーサー。</p>
               <span class="badge">v0.1.0</span>
             </div>
             <div class="card">
-              <h3>@thorikiri/hatena-blog-enhancer</h3>
+              <h3>@horihavalabo/hatena-blog-enhancer</h3>
               <p>はてなブログの DOM をブラウザ上で拡張・変換するスクリプト（GitHub Pages 配信）。</p>
               <span class="badge">Browser IIFE</span>
             </div>
@@ -59,7 +59,7 @@
         </section>
 
         <section id="hatena-api-client">
-          <h2>@thorikiri/hatena-api-client</h2>
+          <h2>@horihavalabo/hatena-api-client</h2>
           <p>Web 標準 <code>fetch</code> と <code>crypto.subtle</code> のみで動作するゼロ依存クライアントです。</p>
 
           <h3>インストール</h3>
@@ -70,7 +70,7 @@
   HatenaClient,
   HatenaApiError,
   isClientValidationError,
-} from '@thorikiri/hatena-api-client';
+} from '@horihavalabo/hatena-api-client';
 
 // OAuth 1.0a / WSSE 認証で初期化（公開 API のみの場合は auth 省略可能）
 const hatena = new HatenaClient({
@@ -92,7 +92,7 @@ const created = await hatena.blog.createEntry({
 });</code></pre>
 
           <h3>エラーハンドリング &amp; テスト用モック</h3>
-          <pre><code>import { createMockHatenaClient, type HatenaClientLike } from '@thorikiri/hatena-api-client';
+          <pre><code>import { createMockHatenaClient, type HatenaClientLike } from '@horihavalabo/hatena-api-client';
 
 try {
   await hatena.fotolife.deletePhoto('invalid');
@@ -108,7 +108,7 @@ const mockClient: HatenaClientLike = createMockHatenaClient({
         </section>
 
         <section id="hatena-syntax">
-          <h2>@thorikiri/hatena-syntax</h2>
+          <h2>@horihavalabo/hatena-syntax</h2>
           <p>外部パーサーに依存せず、はてな記法・HTML・Markdown を相互変換できるライブラリです。</p>
 
           <h3>インストール</h3>
@@ -133,7 +133,7 @@ const mockClient: HatenaClientLike = createMockHatenaClient({
             </tbody>
           </table>
 
-          <pre><code>import { hatenaToHtml, hatenaToMarkdown, parseHatena } from '@thorikiri/hatena-syntax';
+          <pre><code>import { hatenaToHtml, hatenaToMarkdown, parseHatena } from '@horihavalabo/hatena-syntax';
 
 const html = hatenaToHtml('* 見出し\n本文((脚注))と [f:id:taro:20261121120000p:plain]', {
   headingOptions: { levelOffset: 2 }, // * を h3 基準へシフト
@@ -143,7 +143,7 @@ const ast = parseHatena('* 見出し\n本文');</code></pre>
         </section>
 
         <section id="hatena-blog-enhancer">
-          <h2>@thorikiri/hatena-blog-enhancer</h2>
+          <h2>@horihavalabo/hatena-blog-enhancer</h2>
           <p>
             はてなブログの「デザイン」→「カスタマイズ」→「フッタ」（または「詳細設定」の <code>&lt;head&gt;</code>）に貼り付けて使えるブラウザ拡張スクリプトです。
           </p>

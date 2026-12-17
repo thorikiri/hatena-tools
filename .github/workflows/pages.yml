@@ -36,7 +36,7 @@ jobs:
         run: npm ci
 
       - name: Build hatena-blog-enhancer
-        run: npm run build --workspace=@thorikiri/hatena-blog-enhancer
+        run: npm run build --workspace=@horihavalabo/hatena-blog-enhancer
 
       - name: Prepare Pages artifact
         run: |

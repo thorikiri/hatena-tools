@@ -1,5 +1,5 @@
 {
-  "name": "@thorikiri/hatena-blog-enhancer",
+  "name": "@horihavalabo/hatena-blog-enhancer",
   "version": "0.1.0",
   "description": "はてなブログの出力 DOM を拡張・変換するブラウザ向けライブラリ",
   "license": "MIT",

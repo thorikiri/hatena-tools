@@ -1,5 +1,5 @@
 {
-  "name": "@thorikiri/hatena-syntax",
+  "name": "@horihavalabo/hatena-syntax",
   "version": "0.1.0",
   "description": "はてな記法パーサーおよびコンバーター",
   "license": "MIT",
